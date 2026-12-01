@@ -9,15 +9,9 @@ def create_point(d: dict, point_dict: dict[str, Point]):
 
     p = Point(**d)
     if p.name in point_dict:
-        print(f"{p.name} already exsits.")
-        raise ValueError(f"{p.name} already exsits.")
+        raise ValueError(f"{p.name} already exists.")
     point_dict.update({p.name: p})
     return p
-
-    # finally:
-    #     pass
-    # except Exception as e:
-    #     print(e)
 
 
 def read_point(name, point_dict: dict[str, Point]):
@@ -28,7 +22,7 @@ def update_point(point: Point, point_dict: dict[str, Point]):
     if point.name in point_dict:
         point_dict.update({point.name: point})
     else:
-        raise KeyError()
+        raise KeyError(f"{point.name} does not exists.")
 
 
 def delete_point(name: str, point_dict: dict[str, Point]):
